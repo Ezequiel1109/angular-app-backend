@@ -23,3 +23,21 @@ jobs:
           cache-dependency-path: angular-app-backend/pom.xml
       - name: Compile and test
         run: bash ./mvnw -B verify
+
+  mysql-integration:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: angular-app-backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: angular-app-backend/pom.xml
+      - name: Check Docker Engine
+        run: docker info --format '{{.ServerVersion}}'
+      - name: Verify MySQL 8.4 integration
+        run: bash ./mvnw -B -Pintegration verify
